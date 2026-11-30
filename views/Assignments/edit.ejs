@@ -1,0 +1,48 @@
+<%- include ../partials/header.ejs %>
+<%- include ../partials/main_nav.ejs %>
+
+<main class="container mt-4 mb-5">
+    <div class="row">
+        <div class="offset-md-3 col-md-6">
+            <h1><%= title %></h1>
+
+ <form method="post" class="border rounded p-4 bg-light">
+<div class="form-group mb-3">
+                    <label for="nameTextField">Assignment Name</label>
+                    <input type="text" class="form-control"
+id="nameTextField" name="name" value="<%= assignment.name %>" required>
+                </div>
+
+ <div class="form-group mb-3">
+                    <label for="courseTextField">Course</label>
+                    <input type="text" class="form-control"
+id="courseTextField" name="course" value="<%= assignment.course %>" required>
+                </div>
+
+ <div class="form-group mb-3">
+                    <label for="deadlineTextField">Deadline</label>
+                    <input type="text" class="form-control"
+id="deadlineTextField" name="deadline" value="<%= assignment.deadline %>" required>
+                </div>
+
+<div class="form-group mb-3">
+                    <label for="descriptionTextArea">Description</label>
+                    <textarea class="form-control"
+id="descriptionTextArea" name="description" required><%= assignment.description %></textarea>
+                </div>
+
+<div class="form-group mb-3">
+                    <label for="statusTextField">Status</label>
+                    <input type="text" class="form-control"
+id="statusTextField" name="status" value="<%= assignment.status %>" required>
+                </div>
+
+                <br>
+ <button class="btn btn-primary" type="submit">Save Changes</button>
+<a href="/assignments" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</main>
+
+<%- include ../partials/footer.ejs %>
