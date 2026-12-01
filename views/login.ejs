@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<%- include('partials/main_nav') %>
+
+<main class="container">
+    <div class="row">
+        <div class="offset-md-4 col-md-4">
+            <h1>Please Login</h1>
+
+            <form action="/auth/google" method="GET">
+                <button type="submit" class="btn btn-primary">
+                    Login with Google
+                </button>
+            </form>
+            <form action="/auth/github" method="GET">
+    <button type="submit" class="btn btn-dark">
+        Login with GitHub
+    </button>
+</form>
+        </div>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

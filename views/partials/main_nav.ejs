@@ -23,6 +23,20 @@ data-bs-toggle="collapse" data-bs-target="#navbarDrawer" aria-controls="navbarDr
                     <a class="nav-link" aria-current="page" href="/assignments"><i class="fa-solid fa-list-check"></i> Assignments</a>
                   <% } %>
                   </li>
+              <% if (user) { %>
+    <li class="nav-item">
+        <span class="nav-link"><%= user.displayName %></span>
+    </li>
+    <li class="nav-item">
+        <form action="/logout" method="POST">
+            <button type="submit" class="btn btn-light">Logout</button>
+        </form>
+    </li>11
+<% } else { %>
+    <li class="nav-item">
+        <a class="nav-link" href="/login">Login</a>
+    </li>
+<% } %>    
 </ul>
             </div>
         </div>

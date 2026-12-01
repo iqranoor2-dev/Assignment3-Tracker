@@ -59,3 +59,23 @@ The homepage and navigation also reference my previous Assignment 2 implementati
 
 ## Live Website
 https://assignment3-tracker.onrender.com
+## Bonus Assignment - Authentication
+
+The Assignment Tracker was extended to support Google and GitHub
+authentication using Passport.js.
+
+### Features
+- Login with Google
+- Login with GitHub
+- Logout
+- Public access to view assignments
+- Authentication required to add, edit and delete assignments
+- Separate MongoDB database for the bonus assignment
+
+### References
+- INFR3120 Week 11 - Complete CRUD & Authentication lecture
+- Professor-provided login.ejs
+- https://www.passportjs.org/packages/passport-google-oauth20/
+- https://www.passportjs.org/packages/passport-github2/
+- https://www.passportjs.org/concepts/authentication/logout/
+

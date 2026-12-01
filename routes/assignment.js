@@ -4,7 +4,12 @@ let mongoose = require('mongoose');
 
 // connect my router with my model
 let Assignment = require('../models/assignment');
-
+function requireAuth(req, res, next) {
+    if (!req.isAuthenticated()) {
+        return res.redirect('/login');
+    }
+    next();
+}
 /* Read Operation */
 router.get('/',async(req,res,next) => {
     try{
@@ -22,7 +27,7 @@ router.get('/',async(req,res,next) => {
 
 /* Create Operation */
 /* Get Operation */
-router.get('/add', async(req,res,next)=>{
+router.get('/add', requireAuth, async(req,res,next)=>{
     try{
         res.render('Assignments/add',{
             title:'Add Assignment'
@@ -36,7 +41,7 @@ router.get('/add', async(req,res,next)=>{
 });
 
 /* Post Operation */
-router.post('/add', async(req,res,next)=>{
+router.post('/add', requireAuth, async(req,res,next)=>{
     try{
         let newAssignment = Assignment({
             "name": req.body.name,
@@ -58,7 +63,7 @@ router.post('/add', async(req,res,next)=>{
 });
 /* Update Operation */
 /* Get Edit Operation */
-router.get('/edit/:id', async(req,res,next)=>{
+router.get('/edit/:id', requireAuth, async(req,res,next)=>{
     try{
         const id = req.params.id;
         const assignmentToEdit = await Assignment.findById(id);
@@ -75,7 +80,7 @@ router.get('/edit/:id', async(req,res,next)=>{
     }
 });
 /* Post Edit Operation */
-router.post('/edit/:id', async(req,res,next)=>{
+router.post('/edit/:id', requireAuth, async(req,res,next)=>{
     try{
         let id = req.params.id;
         let updatedAssignment = Assignment({
@@ -98,8 +103,8 @@ router.post('/edit/:id', async(req,res,next)=>{
     }
 });
 /* Delete Operation */
-router.get('/delete/:id', async(req,res,next)=>{
-    try{
+router.get('/delete/:id', requireAuth, async(req,res,next)=>{
+        try{
         let id = req.params.id;
 
         await Assignment.deleteOne({_id:id}).then(()=>{
