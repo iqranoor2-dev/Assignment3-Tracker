@@ -13,6 +13,7 @@ let assignmentsRouter = require('../routes/assignment');
 const { title } = require('process');
 
 let app = express();
+app.set('trust proxy', 1);
 // Connects the application to MongoDB Atlas
 const mongoose = require('mongoose');
 let DB = require('./db');
